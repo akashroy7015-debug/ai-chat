@@ -8,6 +8,8 @@ export default function Blog() {
     <main style={{ maxWidth: 760, lineHeight: 1.7 }}>
       <h1>FlirtIQ blog</h1>
       <ul style={{ display: "grid", gap: 18, paddingLeft: 18 }}>
+        <li><Link href="/blog/ai-girlfriend-chat-online"><b>AI girlfriend chat online: no download needed</b></Link><br /><span className="muted">How to chat with an AI girlfriend right in your browser on phone or laptop, what to expect, and how to start on FlirtIQ in a minute.</span></li>
+        <li><Link href="/blog/practice-texting-with-ai"><b>Practice texting and flirting with an AI companion</b></Link><br /><span className="muted">How an AI companion can help you build confidence with texting and small talk, with practical exercises and honest limits.</span></li>
         <li><Link href="/blog/candy-ai-alternative"><b>Candy AI alternative with Hinglish and real memory</b></Link><br /><span className="muted">Looking for a Candy AI alternative? What to compare in AI companion apps, and how FlirtIQ handles memory, languages, pricing and privacy.</span></li>
         <li><Link href="/blog/ai-girlfriend-roleplay-ideas"><b>AI girlfriend roleplay ideas: 12 fun scenarios to try</b></Link><br /><span className="muted">Fresh, non-explicit roleplay ideas for chatting with an AI companion, from first dates to road trips, plus tips to keep the story going.</span></li>
         <li><Link href="/blog/ai-companion-app-with-voice"><b>AI companion app with voice notes: hear her talk back</b></Link><br /><span className="muted">How voice notes make an AI companion feel more real, how they work on FlirtIQ, and tips for getting the most out of them.</span></li>
