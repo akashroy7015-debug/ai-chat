@@ -8,6 +8,8 @@ export default function Blog() {
     <main style={{ maxWidth: 760, lineHeight: 1.7 }}>
       <h1>FlirtIQ blog</h1>
       <ul style={{ display: "grid", gap: 18, paddingLeft: 18 }}>
+        <li><Link href="/blog/ai-companion-vs-dating-apps"><b>AI companion vs dating apps: what each is good for</b></Link><br /><span className="muted">An honest comparison of AI companion apps and dating apps: what each offers, where each falls short, and how to use them side by side.</span></li>
+        <li><Link href="/blog/ai-girlfriend-for-introverts"><b>AI girlfriend for introverts: low-pressure company on your terms</b></Link><br /><span className="muted">Why many introverts enjoy AI companions, how to use one in a healthy way, and how FlirtIQ fits a quieter social style.</span></li>
         <li><Link href="/blog/anime-ai-girlfriend"><b>Anime AI girlfriend: chat with your own waifu-style companion</b></Link><br /><span className="muted">How anime-style AI companions work, what makes them fun, and how to find or create an anime girlfriend on FlirtIQ.</span></li>
         <li><Link href="/blog/ai-girlfriend-conversation-starters"><b>15 conversation starters for your AI girlfriend</b></Link><br /><span className="muted">Easy openers and questions to start a fun chat with your AI companion, from light and silly to deep and romantic.</span></li>
         <li><Link href="/blog/create-your-own-ai-girlfriend"><b>Create your own AI girlfriend: a step-by-step guide</b></Link><br /><span className="muted">How to design a custom AI companion on FlirtIQ, from her style and looks to her personality, voice and backstory.</span></li>
