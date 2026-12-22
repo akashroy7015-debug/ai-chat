@@ -19,7 +19,11 @@ BRANCH=$(as_app git rev-parse --abbrev-ref HEAD)
 OLD=$(as_app git rev-parse HEAD)
 as_app git fetch -q origin "$BRANCH" || { status false "${OLD:0:7}" "git fetch failed"; exit 0; }
 NEW=$(as_app git rev-parse "origin/$BRANCH")
-[ "$OLD" = "$NEW" ] && [ "${1:-}" != "--force" ] && exit 0
+if [ "$OLD" = "$NEW" ] && [ "${1:-}" != "--force" ]; then
+  # Nothing to deploy. Clear a leftover fetch error, or one network blip reads as a failed update until the next push.
+  grep -q '"message":"git fetch failed"' "$STATUS" 2>/dev/null && status true "${OLD:0:7}" "up to date"
+  exit 0
+fi
 
 as_app git reset -q --hard "$NEW"
 if [ ! -d node_modules ] || ! as_app git diff --quiet "$OLD" "$NEW" -- package-lock.json; then
