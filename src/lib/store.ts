@@ -2,7 +2,7 @@
  * Persistence. Records live in SQLite (one file, DB_PATH, default ./data/app.db) and are cached
  * in memory. Maps and lists write through on set/push. Code that mutates a record in place
  * must call `save*` afterwards.
- * Tests (and DB_PATH=":memory:") use an in-memory database.
+ * Tests, `next build` (and DB_PATH=":memory:") use an in-memory database.
  */
 import Database from "better-sqlite3";
 import fs from "node:fs";
@@ -91,7 +91,10 @@ export interface AuditEntry {
 }
 
 function open(): Database.Database {
-  const file = process.env.VITEST ? ":memory:" : (process.env.DB_PATH ?? path.join(process.cwd(), "data", "app.db"));
+  // Next's build workers all import this module at once; sharing one file makes them race for its lock
+  // (SQLITE_BUSY fails the build). Builds need no stored data, so they never touch the real database.
+  const inMemory = process.env.VITEST || process.env.NEXT_PHASE === "phase-production-build";
+  const file = inMemory ? ":memory:" : (process.env.DB_PATH ?? path.join(process.cwd(), "data", "app.db"));
   if (file !== ":memory:") fs.mkdirSync(path.dirname(file), { recursive: true });
   const sql = new Database(file);
   sql.pragma("journal_mode = WAL");
