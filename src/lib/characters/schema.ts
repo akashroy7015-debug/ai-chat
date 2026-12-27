@@ -88,7 +88,11 @@ export const CharacterInput = z.object({
   voice: z.enum(VOICE).default("warm"),
   relationship: z.enum(RELATIONSHIP).default("partner"),
   occupation: z.enum(OCCUPATION).default("artist"),
-  hobbies: z.array(safeText(30)).max(6).default([]),
+  // Length is checked before the items: otherwise a huge list runs moderation on every entry and blocks the server.
+  hobbies: z
+    .custom<string[]>((v) => Array.isArray(v) && v.length <= 6, "Pick up to 6 hobbies", true)
+    .pipe(z.array(safeText(30)))
+    .default([]),
   tagline: safeText(80).default(""),
   backstory: safeText(500).default(""),
   /** How this character texts (tuned over time from user feedback). */

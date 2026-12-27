@@ -32,4 +32,18 @@ describe("CharacterInput", () => {
   it("rejects unknown enum values (no free-form appearance)", () => {
     expect(CharacterInput.safeParse({ ...base, hair: "teen" }).success).toBe(false);
   });
+  it("allows up to 6 hobbies and still moderates each one", () => {
+    const six = Array(6).fill("hiking");
+    expect(CharacterInput.parse({ ...base, hobbies: six }).hobbies).toEqual(six);
+    expect(CharacterInput.parse({ ...base, hobbies: undefined }).hobbies).toEqual([]);
+    expect(CharacterInput.safeParse({ ...base, hobbies: [...six.slice(1), "schoolgirl"] }).success).toBe(false);
+    expect(CharacterInput.safeParse({ ...base, hobbies: "hiking" }).success).toBe(false);
+  });
+  it("rejects an oversized hobbies list without checking every item", () => {
+    for (const item of ["hiking", 1]) {
+      const r = CharacterInput.safeParse({ ...base, hobbies: Array(200_000).fill(item) });
+      expect(r.success).toBe(false);
+      expect(r.error?.issues).toHaveLength(1);
+    }
+  });
 });
