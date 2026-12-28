@@ -8,6 +8,8 @@ export default function Blog() {
     <main style={{ maxWidth: 760, lineHeight: 1.7 }}>
       <h1>FlirtIQ blog</h1>
       <ul style={{ display: "grid", gap: 18, paddingLeft: 18 }}>
+        <li><Link href="/blog/ai-girlfriend-no-sign-up"><b>AI girlfriend with no sign-up? Why a free account is worth it</b></Link><br /><span className="muted">Many people search for AI girlfriend chat with no sign-up. Here is why FlirtIQ asks for a quick free account, and what you get for it.</span></li>
+        <li><Link href="/blog/ai-companion-personality-types"><b>AI companion personality types: which one suits you?</b></Link><br /><span className="muted">A guide to AI companion personalities on FlirtIQ, from bubbly and cheeky to calm, shy and mysterious, and how to pick the right match.</span></li>
         <li><Link href="/blog/desi-ai-girlfriend"><b>Desi AI girlfriend: a companion who gets your culture</b></Link><br /><span className="muted">Chat with South Asian AI companions who understand chai breaks, Bollywood and family life, and reply in Hindi, Hinglish or English.</span></li>
         <li><Link href="/blog/ai-companion-holidays-alone"><b>Spending the holidays alone? How an AI companion can help</b></Link><br /><span className="muted">Practical ideas for a lonely Christmas or New Year, how an AI companion can keep you company, and why real connection still matters.</span></li>
         <li><Link href="/blog/ai-companion-vs-dating-apps"><b>AI companion vs dating apps: what each is good for</b></Link><br /><span className="muted">An honest comparison of AI companion apps and dating apps: what each offers, where each falls short, and how to use them side by side.</span></li>
